@@ -1,6 +1,10 @@
-# taspaMIX Ultimate
+# taspaMIX
 
-Windows event-control app. Initial project scaffold is being developed.
+Пульт ведущего и диджея для Windows: музыка (как в AIMP), тычки/сэмплеры,
+футажи на второй экран (как в vMix), игры в PowerPoint, пульт с телефона.
 
-## Status
-This repository is being initialized.
+- Исходники приложения: `app/`
+- Сборка: GitHub Actions (`.github/workflows/build.yml`), Windows-раннер, .NET 8, self-contained win-x64.
+- Документация: `docs/`
+
+Версия в разработке: 1.1.0 (пересборка на базе 0.7.3 с возвратом функций 0.8–1.0).

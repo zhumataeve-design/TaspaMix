@@ -1,14 +1,5 @@
-# Build outputs
-**/bin/
-**/obj/
-.vs/
-.idea/
-*.user
-*.suo
+bin/
+obj/
 artifacts/
-TestResults/
-
-# Local user data
-*.db
-*.db-shm
-*.db-wal
+*.user
+.vs/
