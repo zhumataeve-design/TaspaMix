@@ -1,23 +1,37 @@
-# Roadmap — taspaMIX Ultimate
+# Пересборка taspaMIX (план возврата функций)
 
-## MVP P0
-- [x] WPF shell and navigation
-- [x] Import local audio/video files for the current session
-- [x] Search the visible list
-- [x] Detect Windows displays
-- [ ] SQLite persistent library and settings
-- [ ] Audio engine and short-effect mixing
-- [ ] Video engine
-- [ ] Fullscreen Program Output on a selected display
-- [ ] Preview / Program and Cut
-- [ ] Fade and scenes
-- [ ] Global hotkeys
-- [ ] Test on target PC
+База: исходники 0.7.3 (последние сохранившиеся). Цель: вернуть всё из 0.8–1.0.8
+и сделать три новые правки. Сборка — GitHub Actions (Windows, .NET 8), после
+каждого шага проверяется автоматически.
 
-## MVP P1
-- [ ] PowerPoint Interop
-- [ ] Contest timer
-- [ ] Fortune wheel
-- [ ] Titles and logos
-- [ ] Installer and GitHub Releases
-- [ ] GitHub Actions build workflow
+## Что уже есть в 0.7.3 (проверить при работе)
+Лицензия + пробный период, активационное окно, пульт (Remote), MIDI, темы,
+команды (Perform), музыкальный экран, тычки (OtherScreens), видео (VideoController),
+презентации PowerPoint с анимациями, настройки, whatsnew.
+
+## Вернуть (0.8 → 1.0.8)
+1. Защита: Guard (скрытая перепроверка, водяной знак при взломе, приглушение,
+   отключение пульта), Integrity (хэш подлинной сборки), Strs (шифрование строк).
+   Обфускация — отдельный шаг сборки (Mono.Cecil) в CI.
+2. Обновление внутри программы: подписанный манифест, тихая установка, саморестарт.
+3. Перенос плейлистов из AIMP (одной кнопкой, 1-в-1).
+4. Сэмплеры: 5-й банк тычек, звучат поверх музыки, без приглушения.
+5. Музыкальный экран как в AIMP: вкладки плейлистов, папки, волна, длительность,
+   настройки сведения.
+6. Видео как в vMix: превью/эфир, CUT/FADE/DISSOLVE, LOOP/REVERSE, мониторы 16:9.
+7. Игры PowerPoint: парковка окна (PptHost), FrameHider, IsShowWindow/HideEmptyFrames,
+   кнопки поверх экрана.
+8. Оптимизация: обновление только видимой вкладки, строки через INotifyPropertyChanged,
+   фоновые проверки файлов и длительностей.
+9. Векторные иконки, миниатюры видео, панели с изменяемым размером.
+10. Второй экран убран с панели задач; музыка/анимация PowerPoint не встают на
+    паузу при переключении программ.
+
+## Новые правки (просьбы Таспа)
+A. Кнопки поверх PowerPoint во вкладке «Игры» нажимаются на любом компьютере.
+B. Любая тычка с музыкой глушит ВЕСЬ звук — и из игры, и обычную музыку.
+C. Оптимизация — чтобы «летала».
+
+## Упаковка / выпуск (после возврата функций)
+Обфускация в CI → NSIS-установщик (тихая установка, mutex, ожидание закрытия) →
+регистрация хэша и ссылки на сервере лицензий → выгрузка на сайт.
