@@ -20,11 +20,8 @@ jobs:
         with:
           dotnet-version: 8.0.x
 
-      - name: Restore
-        run: dotnet restore app/TaspaMix.csproj
-
       - name: Publish self-contained win-x64
-        run: dotnet publish app/TaspaMix.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=false -o artifacts/app --no-restore
+        run: dotnet publish app/TaspaMix.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=false -o artifacts/app
 
       - name: Upload app
         uses: actions/upload-artifact@v4

@@ -13,6 +13,7 @@
     <Company>Amanbol Yessimkhan</Company>
     <ApplicationIcon>Resources\AppIcon.ico</ApplicationIcon>
     <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <RuntimeIdentifiers>win-x64</RuntimeIdentifiers>
     <SupportedOSPlatformVersion>10.0.17763.0</SupportedOSPlatformVersion>
     <PublishReadyToRun>false</PublishReadyToRun>
     <SatelliteResourceLanguages>ru;kk;en</SatelliteResourceLanguages>
